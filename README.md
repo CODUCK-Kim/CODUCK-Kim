@@ -1,33 +1,35 @@
-<div align="center">
-
-<img src="https://capsule-render.vercel.app/api?type=soft&height=150&color=0:6A3DE8,100:0B7BD8&text=Hyunjin%20Kim&fontSize=64&fontColor=ffffff&fontAlignY=52" width="100%" alt="Hyunjin Kim"/>
-
-### Android · iOS Developer
-
-I build native mobile apps for **Android** and **iOS**, with a focus on clean architecture and reliable Bluetooth LE connectivity.
-
-🏢&nbsp;[MedicalSystemLab](https://github.com/MedicalSystemLab) &nbsp;·&nbsp; 📍&nbsp;Daejeon,&nbsp;South&nbsp;Korea
-
-</div>
-
-## 🛠️ Tech Stack
+<!--
+  The images are generated SVGs.
+  - Hero and "What I do": edit .github/scripts/profile-assets.mjs, then run
+    `node .github/scripts/profile-assets.mjs` from the repository root.
+  - Activity: rebuilt every day by .github/workflows/contributions.yml into the output branch.
+  Wide images follow the GitHub theme. Compact images (screens up to 1011 px wide)
+  follow the device theme, because GitHub rewrites any <source> that mentions
+  prefers-color-scheme and would drop a width condition next to it.
+-->
 
 <p>
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://skillicons.dev/icons?i=kotlin%2Cjava%2Candroidstudio%2Cgradle%2Cswift%2Cgit%2Cgithub&theme=dark"/>
-    <img src="https://skillicons.dev/icons?i=kotlin%2Cjava%2Candroidstudio%2Cgradle%2Cswift%2Cgit%2Cgithub&theme=light" alt="Kotlin, Java, Android Studio, Gradle, Swift, Git, GitHub"/>
-  </picture>
+<picture>
+  <source media="(max-width: 1011px)" srcset="https://raw.githubusercontent.com/CODUCK-Kim/CODUCK-Kim/main/assets/hero-compact.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/CODUCK-Kim/CODUCK-Kim/main/assets/hero-dark.svg">
+  <img src="https://raw.githubusercontent.com/CODUCK-Kim/CODUCK-Kim/main/assets/hero-light.svg" alt="Hyunjin Kim, Android · iOS Engineer. Native apps for wearable health devices.">
+</picture>
 </p>
 
-| Platform | Frameworks & Libraries |
-|:---|:---|
-| **Android** | Jetpack Compose · Coroutines & Flow · Hilt · Room |
-| **iOS** | UIKit · Combine · SwiftUI |
-| **Common** | Bluetooth LE · REST · Socket.IO |
+I'm a mobile engineer at **[MedicalSystemLab](https://github.com/MedicalSystemLab)** in Daejeon, Korea. I care about Bluetooth connections that hold up, health data that never gets lost, and code that stays easy to change.
 
-## 📊 Contributions
-
+<p>
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/CODUCK-Kim/CODUCK-Kim/output/contributions-dark.svg"/>
-  <img src="https://raw.githubusercontent.com/CODUCK-Kim/CODUCK-Kim/output/contributions-light.svg" alt="Contribution summary with totals and monthly contributions for the last 12 months"/>
+  <source media="(max-width: 1011px)" srcset="https://raw.githubusercontent.com/CODUCK-Kim/CODUCK-Kim/main/assets/focus-compact.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/CODUCK-Kim/CODUCK-Kim/main/assets/focus-dark.svg">
+  <img src="https://raw.githubusercontent.com/CODUCK-Kim/CODUCK-Kim/main/assets/focus-light.svg" alt="What I do. Native Android and iOS with Kotlin, Jetpack Compose, Swift, SwiftUI and UIKit. Bluetooth LE: pairing, background reconnection and continuous streaming from wearable sensors. Real-time health data: live charts, offline-first storage and reliable uploads with Socket.IO, REST, Room and WorkManager. Clean architecture: modular code, one-way data flow and tests, with Hilt, Coroutines and Flow, and Combine.">
 </picture>
+</p>
+
+<p>
+<picture>
+  <source media="(max-width: 1011px)" srcset="https://raw.githubusercontent.com/CODUCK-Kim/CODUCK-Kim/output/contributions-compact.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/CODUCK-Kim/CODUCK-Kim/output/contributions-dark.svg">
+  <img src="https://raw.githubusercontent.com/CODUCK-Kim/CODUCK-Kim/output/contributions-light.svg" alt="Activity: contributions in the past year, this month and active days, with a monthly bar chart for the last 12 months.">
+</picture>
+</p>

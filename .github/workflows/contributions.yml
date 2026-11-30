@@ -9,6 +9,7 @@ on:
     paths:
       - .github/workflows/contributions.yml
       - .github/scripts/contribution-card.mjs
+      - .github/scripts/theme.mjs
 
 permissions:
   contents: write

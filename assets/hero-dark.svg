@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="846" height="320" viewBox="0 0 846 320" role="img" aria-labelledby="title desc">
+<title id="title">Hyunjin Kim</title>
+<desc id="desc">Android · iOS Engineer. Native apps for wearable health devices.</desc>
+<style>
+text{font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif}
+.panel{fill:#151B23}.card{fill:#1F2630}.text{fill:#F0F6FC}.sub{fill:#B5BDC7}.muted{fill:#8D96A0}.accent{fill:#3182F6}.accent-text{fill:#6AAAFF}.accent-soft{fill:#1A2C47}.accent-tint{fill:#28466E}.accent-line{stroke:#3182F6}.chip{fill:#2A323D}.chip-text{fill:#C3CBD4}.line{fill:#2D3540}.line-stroke{stroke:#2D3540}.positive{fill:#2CC883}.positive-text{fill:#3DD68C}.positive-soft{fill:#123526}.glow-from{stop-color:#3182F6;stop-opacity:0.28}.glow-to{stop-color:#3182F6;stop-opacity:0}.shadow{flood-color:#000000;flood-opacity:0.45}
+
+.ecg{fill:none;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.icon{fill:none;stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round}
+.name{font-weight:800;letter-spacing:-0.03em}
+.tagline{font-weight:600;letter-spacing:-0.01em}
+.still{display:none}
+@media (prefers-reduced-motion: reduce){.motion{display:none}.still{display:inline}}
+</style>
+<defs>
+<clipPath id="panel"><rect width="846" height="320" rx="28"/></clipPath>
+<radialGradient id="glow"><stop offset="0" class="glow-from"/><stop offset="1" class="glow-to"/></radialGradient>
+<filter id="lift" x="-25%" y="-25%" width="150%" height="160%"><feDropShadow dx="0" dy="12" stdDeviation="16" class="shadow"/></filter>
+</defs>
+<rect width="846" height="320" rx="28" class="panel"/>
+<circle cx="646" cy="166" r="260" fill="url(#glow)" clip-path="url(#panel)"/>
+<rect x="40" y="78" width="176" height="30" rx="15" class="accent-soft"/>
+<text x="128" y="97.68" class="accent-text" text-anchor="middle" style="font-size:13px;font-weight:700">Android · iOS Engineer</text>
+<text x="40" y="176" class="text name" style="font-size:60px">Hyunjin Kim</text>
+<text x="40" y="218" class="sub tagline" style="font-size:22px">Native apps for wearable</text>
+<text x="40" y="250" class="sub tagline" style="font-size:22px">health devices.</text>
+<rect x="486" y="32" width="320" height="256" rx="24" class="card" filter="url(#lift)"/>
+<rect x="508" y="54" width="30" height="30" rx="10" class="accent-soft"/>
+<g transform="translate(515 61) scale(0.667)" class="accent"><path d="M12 20s-8.5-5.1-8.5-10.7c0-2.7 2.1-4.7 4.6-4.7 1.7 0 3.1.9 3.9 2.3.8-1.4 2.2-2.3 3.9-2.3 2.5 0 4.6 2 4.6 4.7C20.5 14.9 12 20 12 20Z"/></g>
+<text x="550" y="74" class="text" style="font-size:15px;font-weight:700">Heart rate</text>
+<rect x="724" y="57" width="60" height="24" rx="12" class="positive-soft"/>
+<circle cx="737.5" cy="69" r="3.5" class="positive"/>
+<circle cx="737.5" cy="69" r="3.5" opacity="0" class="positive motion"><animate attributeName="r" values="3.5;8;8" keyTimes="0;0.7;1" dur="1.6s" repeatCount="indefinite"/><animate attributeName="opacity" values="0.45;0;0" keyTimes="0;0.7;1" dur="1.6s" repeatCount="indefinite"/></circle>
+<text x="747" y="73.5" class="positive-text" style="font-size:12.5px;font-weight:700">Live</text>
+<text x="508" y="148"><tspan class="text" style="font-size:52px;font-weight:800;letter-spacing:-0.02em">72</tspan><tspan class="muted" dx="7" style="font-size:17px;font-weight:600">bpm</tspan></text>
+<text x="508" y="174" class="muted" style="font-size:13px;font-weight:500">Connected over Bluetooth LE</text>
+<g class="motion">
+<path d="M508 244 L516 244 Q522.44 235.2 528.88 244 L534.4 244 L537.16 247.2 L541.76 204 L546.36 255.2 L550.04 244 L558.32 244 C562 244 564.76 232 570.28 232 C575.8 232 578.56 244 582.24 244 L608 244 Q614.44 235.2 620.88 244 L626.4 244 L629.16 247.2 L633.76 204 L638.36 255.2 L642.04 244 L650.32 244 C654 244 656.76 232 662.28 232 C667.8 232 670.56 244 674.24 244 L700 244 Q706.44 235.2 712.88 244 L718.4 244 L721.16 247.2 L725.76 204 L730.36 255.2 L734.04 244 L742.32 244 C746 244 748.76 232 754.28 232 C759.8 232 762.56 244 766.24 244 L784 244" class="accent-line ecg" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="0"><animate attributeName="stroke-dashoffset" values="1;0;0" keyTimes="0;0.62;1" dur="5.2s" repeatCount="indefinite"/><animate attributeName="opacity" values="1;1;0;0" keyTimes="0;0.84;0.96;1" dur="5.2s" repeatCount="indefinite"/></path>
+<g opacity="0"><circle r="9" class="accent" opacity="0.18"/><circle r="4" class="accent"/><animateMotion path="M508 244 L516 244 Q522.44 235.2 528.88 244 L534.4 244 L537.16 247.2 L541.76 204 L546.36 255.2 L550.04 244 L558.32 244 C562 244 564.76 232 570.28 232 C575.8 232 578.56 244 582.24 244 L608 244 Q614.44 235.2 620.88 244 L626.4 244 L629.16 247.2 L633.76 204 L638.36 255.2 L642.04 244 L650.32 244 C654 244 656.76 232 662.28 232 C667.8 232 670.56 244 674.24 244 L700 244 Q706.44 235.2 712.88 244 L718.4 244 L721.16 247.2 L725.76 204 L730.36 255.2 L734.04 244 L742.32 244 C746 244 748.76 232 754.28 232 C759.8 232 762.56 244 766.24 244 L784 244" keyPoints="0;1;1" keyTimes="0;0.62;1" calcMode="linear" dur="5.2s" repeatCount="indefinite"/><animate attributeName="opacity" values="1;1;0;0" keyTimes="0;0.84;0.96;1" dur="5.2s" repeatCount="indefinite"/></g>
+</g>
+<g class="still"><path d="M508 244 L516 244 Q522.44 235.2 528.88 244 L534.4 244 L537.16 247.2 L541.76 204 L546.36 255.2 L550.04 244 L558.32 244 C562 244 564.76 232 570.28 232 C575.8 232 578.56 244 582.24 244 L608 244 Q614.44 235.2 620.88 244 L626.4 244 L629.16 247.2 L633.76 204 L638.36 255.2 L642.04 244 L650.32 244 C654 244 656.76 232 662.28 232 C667.8 232 670.56 244 674.24 244 L700 244 Q706.44 235.2 712.88 244 L718.4 244 L721.16 247.2 L725.76 204 L730.36 255.2 L734.04 244 L742.32 244 C746 244 748.76 232 754.28 232 C759.8 232 762.56 244 766.24 244 L784 244" class="accent-line ecg"/><circle cx="784" cy="244" r="4" class="accent"/></g>
+</svg>

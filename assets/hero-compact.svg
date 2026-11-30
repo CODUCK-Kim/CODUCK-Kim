@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="340" height="384" viewBox="0 0 340 384" role="img" aria-labelledby="title desc">
+<title id="title">Hyunjin Kim</title>
+<desc id="desc">Android · iOS Engineer. Native apps for wearable health devices.</desc>
+<style>
+text{font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif}
+.panel{fill:#F2F4F6}.card{fill:#FFFFFF}.text{fill:#191F28}.sub{fill:#4E5968}.muted{fill:#6B7684}.accent{fill:#3182F6}.accent-text{fill:#1B64DA}.accent-soft{fill:#E8F3FF}.accent-tint{fill:#C9E2FF}.accent-line{stroke:#3182F6}.chip{fill:#F2F4F6}.chip-text{fill:#4E5968}.line{fill:#E5E8EB}.line-stroke{stroke:#E5E8EB}.positive{fill:#03B26C}.positive-text{fill:#027A4A}.positive-soft{fill:#E3F7EE}.glow-from{stop-color:#3182F6;stop-opacity:0.22}.glow-to{stop-color:#3182F6;stop-opacity:0}.shadow{flood-color:#0B1D36;flood-opacity:0.1}@media (prefers-color-scheme: dark){.panel{fill:#151B23}.card{fill:#1F2630}.text{fill:#F0F6FC}.sub{fill:#B5BDC7}.muted{fill:#8D96A0}.accent{fill:#3182F6}.accent-text{fill:#6AAAFF}.accent-soft{fill:#1A2C47}.accent-tint{fill:#28466E}.accent-line{stroke:#3182F6}.chip{fill:#2A323D}.chip-text{fill:#C3CBD4}.line{fill:#2D3540}.line-stroke{stroke:#2D3540}.positive{fill:#2CC883}.positive-text{fill:#3DD68C}.positive-soft{fill:#123526}.glow-from{stop-color:#3182F6;stop-opacity:0.28}.glow-to{stop-color:#3182F6;stop-opacity:0}.shadow{flood-color:#000000;flood-opacity:0.45}}
+
+.ecg{fill:none;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.icon{fill:none;stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round}
+.name{font-weight:800;letter-spacing:-0.03em}
+.tagline{font-weight:600;letter-spacing:-0.01em}
+.still{display:none}
+@media (prefers-reduced-motion: reduce){.motion{display:none}.still{display:inline}}
+</style>
+<defs>
+<clipPath id="panel"><rect width="340" height="384" rx="24"/></clipPath>
+<radialGradient id="glow"><stop offset="0" class="glow-from"/><stop offset="1" class="glow-to"/></radialGradient>
+<filter id="lift" x="-25%" y="-25%" width="150%" height="170%"><feDropShadow dx="0" dy="10" stdDeviation="14" class="shadow"/></filter>
+</defs>
+<rect width="340" height="384" rx="24" class="panel"/>
+<circle cx="170" cy="272" r="210" fill="url(#glow)" clip-path="url(#panel)"/>
+<rect x="22" y="24" width="165" height="26" rx="13" class="accent-soft"/>
+<text x="104.5" y="41.32" class="accent-text" text-anchor="middle" style="font-size:12px;font-weight:700">Android · iOS Engineer</text>
+<text x="22" y="98" class="text name" style="font-size:42px">Hyunjin Kim</text>
+<text x="22" y="130" class="sub tagline" style="font-size:17px">Native apps for wearable</text>
+<text x="22" y="154" class="sub tagline" style="font-size:17px">health devices.</text>
+<rect x="16" y="176" width="308" height="192" rx="20" class="card" filter="url(#lift)"/>
+<rect x="34" y="194" width="26" height="26" rx="9" class="accent-soft"/>
+<g transform="translate(40 200) scale(0.583)" class="accent"><path d="M12 20s-8.5-5.1-8.5-10.7c0-2.7 2.1-4.7 4.6-4.7 1.7 0 3.1.9 3.9 2.3.8-1.4 2.2-2.3 3.9-2.3 2.5 0 4.6 2 4.6 4.7C20.5 14.9 12 20 12 20Z"/></g>
+<text x="70" y="212" class="text" style="font-size:14px;font-weight:700">Heart rate</text>
+<rect x="247" y="195.5" width="59" height="23" rx="11.5" class="positive-soft"/>
+<circle cx="260.5" cy="207" r="3.5" class="positive"/>
+<circle cx="260.5" cy="207" r="3.5" opacity="0" class="positive motion"><animate attributeName="r" values="3.5;8;8" keyTimes="0;0.7;1" dur="1.6s" repeatCount="indefinite"/><animate attributeName="opacity" values="0.45;0;0" keyTimes="0;0.7;1" dur="1.6s" repeatCount="indefinite"/></circle>
+<text x="270" y="211.32" class="positive-text" style="font-size:12px;font-weight:700">Live</text>
+<text x="34" y="270"><tspan class="text" style="font-size:40px;font-weight:800;letter-spacing:-0.02em">72</tspan><tspan class="muted" dx="5" style="font-size:15px;font-weight:600">bpm</tspan></text>
+<text x="34" y="292" class="muted" style="font-size:12px;font-weight:500">Connected over Bluetooth LE</text>
+<g class="motion">
+<path d="M34 340 L40 340 Q46.16 333.4 52.32 340 L57.6 340 L60.24 342.4 L64.64 310 L69.04 348.4 L72.56 340 L80.48 340 C84 340 86.64 331 91.92 331 C97.2 331 99.84 340 103.36 340 L128 340 Q134.16 333.4 140.32 340 L145.6 340 L148.24 342.4 L152.64 310 L157.04 348.4 L160.56 340 L168.48 340 C172 340 174.64 331 179.92 331 C185.2 331 187.84 340 191.36 340 L216 340 Q222.16 333.4 228.32 340 L233.6 340 L236.24 342.4 L240.64 310 L245.04 348.4 L248.56 340 L256.48 340 C260 340 262.64 331 267.92 331 C273.2 331 275.84 340 279.36 340 L306 340" class="accent-line ecg" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="0"><animate attributeName="stroke-dashoffset" values="1;0;0" keyTimes="0;0.62;1" dur="5.2s" repeatCount="indefinite"/><animate attributeName="opacity" values="1;1;0;0" keyTimes="0;0.84;0.96;1" dur="5.2s" repeatCount="indefinite"/></path>
+<g opacity="0"><circle r="9" class="accent" opacity="0.18"/><circle r="4" class="accent"/><animateMotion path="M34 340 L40 340 Q46.16 333.4 52.32 340 L57.6 340 L60.24 342.4 L64.64 310 L69.04 348.4 L72.56 340 L80.48 340 C84 340 86.64 331 91.92 331 C97.2 331 99.84 340 103.36 340 L128 340 Q134.16 333.4 140.32 340 L145.6 340 L148.24 342.4 L152.64 310 L157.04 348.4 L160.56 340 L168.48 340 C172 340 174.64 331 179.92 331 C185.2 331 187.84 340 191.36 340 L216 340 Q222.16 333.4 228.32 340 L233.6 340 L236.24 342.4 L240.64 310 L245.04 348.4 L248.56 340 L256.48 340 C260 340 262.64 331 267.92 331 C273.2 331 275.84 340 279.36 340 L306 340" keyPoints="0;1;1" keyTimes="0;0.62;1" calcMode="linear" dur="5.2s" repeatCount="indefinite"/><animate attributeName="opacity" values="1;1;0;0" keyTimes="0;0.84;0.96;1" dur="5.2s" repeatCount="indefinite"/></g>
+</g>
+<g class="still"><path d="M34 340 L40 340 Q46.16 333.4 52.32 340 L57.6 340 L60.24 342.4 L64.64 310 L69.04 348.4 L72.56 340 L80.48 340 C84 340 86.64 331 91.92 331 C97.2 331 99.84 340 103.36 340 L128 340 Q134.16 333.4 140.32 340 L145.6 340 L148.24 342.4 L152.64 310 L157.04 348.4 L160.56 340 L168.48 340 C172 340 174.64 331 179.92 331 C185.2 331 187.84 340 191.36 340 L216 340 Q222.16 333.4 228.32 340 L233.6 340 L236.24 342.4 L240.64 310 L245.04 348.4 L248.56 340 L256.48 340 C260 340 262.64 331 267.92 331 C273.2 331 275.84 340 279.36 340 L306 340" class="accent-line ecg"/><circle cx="306" cy="340" r="4" class="accent"/></g>
+</svg>

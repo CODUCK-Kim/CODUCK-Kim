@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="846" height="540" viewBox="0 0 846 540" role="img" aria-labelledby="title desc">
+<title id="title">What I do</title>
+<desc id="desc">Native Android &amp; iOS: One product, two native apps, each built to feel at home on its platform. (Kotlin, Compose, Swift, SwiftUI, UIKit) Bluetooth LE: Pairing, background reconnection and continuous streaming from wearable sensors. (Android BLE, Core Bluetooth, GATT) Real-time health data: Live charts, offline-first storage and uploads that survive flaky networks. (Socket.IO, REST, Room, WorkManager) Clean architecture: Modular code, one-way data flow and tests that keep every change safe. (Hilt, Coroutines &amp; Flow, Combine)</desc>
+<style>
+text{font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif}
+.panel{fill:#F2F4F6}.card{fill:#FFFFFF}.text{fill:#191F28}.sub{fill:#4E5968}.muted{fill:#6B7684}.accent{fill:#3182F6}.accent-text{fill:#1B64DA}.accent-soft{fill:#E8F3FF}.accent-tint{fill:#C9E2FF}.accent-line{stroke:#3182F6}.chip{fill:#F2F4F6}.chip-text{fill:#4E5968}.line{fill:#E5E8EB}.line-stroke{stroke:#E5E8EB}.positive{fill:#03B26C}.positive-text{fill:#027A4A}.positive-soft{fill:#E3F7EE}.glow-from{stop-color:#3182F6;stop-opacity:0.22}.glow-to{stop-color:#3182F6;stop-opacity:0}.shadow{flood-color:#0B1D36;flood-opacity:0.1}
+
+.icon{fill:none;stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round}
+.section{font-weight:800;letter-spacing:-0.02em}
+.card-title{font-weight:700;letter-spacing:-0.01em}
+.chip-label{font-weight:600}
+</style>
+
+<rect width="846" height="540" rx="28" class="panel"/>
+<text x="28" y="50" class="text section" style="font-size:20px">What I do</text>
+<rect x="24" y="72" width="393" height="216" rx="20" class="card"/>
+<rect x="48" y="96" width="40" height="40" rx="12" class="accent-soft"/>
+<g transform="translate(57 105) scale(0.92)" class="accent-line icon"><rect x="6.5" y="2.5" width="11" height="19" rx="2.8"/><path d="M10.4 18.3h3.2"/></g>
+<text x="48" y="166" class="text card-title" style="font-size:18px">Native Android &amp; iOS</text>
+<text x="48" y="194" class="sub" style="font-size:15px;font-weight:500">One product, two native apps, each built to feel</text>
+<text x="48" y="216" class="sub" style="font-size:15px;font-weight:500">at home on its platform.</text>
+<rect x="48" y="236" width="58" height="28" rx="14" class="accent-soft"/><text x="77" y="254.68" class="accent-text" text-anchor="middle" style="font-size:13px;font-weight:600">Kotlin</text>
+<rect x="112" y="236" width="82" height="28" rx="14" class="chip"/><text x="153" y="254.68" class="chip-text" text-anchor="middle" style="font-size:13px;font-weight:600">Compose</text>
+<rect x="200" y="236" width="54" height="28" rx="14" class="accent-soft"/><text x="227" y="254.68" class="accent-text" text-anchor="middle" style="font-size:13px;font-weight:600">Swift</text>
+<rect x="260" y="236" width="68" height="28" rx="14" class="chip"/><text x="294" y="254.68" class="chip-text" text-anchor="middle" style="font-size:13px;font-weight:600">SwiftUI</text>
+<rect x="334" y="236" width="52" height="28" rx="14" class="chip"/><text x="360" y="254.68" class="chip-text" text-anchor="middle" style="font-size:13px;font-weight:600">UIKit</text>
+<rect x="429" y="72" width="393" height="216" rx="20" class="card"/>
+<rect x="453" y="96" width="40" height="40" rx="12" class="accent-soft"/>
+<g transform="translate(462 105) scale(0.92)" class="accent-line icon"><circle cx="12" cy="12" r="1.7" class="accent" stroke="none"/><path d="M15.54 8.46a5 5 0 0 1 0 7.08M8.46 15.54a5 5 0 0 1 0-7.08M18.36 5.64a9 9 0 0 1 0 12.72M5.64 18.36a9 9 0 0 1 0-12.72"/></g>
+<text x="453" y="166" class="text card-title" style="font-size:18px">Bluetooth LE</text>
+<text x="453" y="194" class="sub" style="font-size:15px;font-weight:500">Pairing, background reconnection and</text>
+<text x="453" y="216" class="sub" style="font-size:15px;font-weight:500">continuous streaming from wearable sensors.</text>
+<rect x="453" y="236" width="101" height="28" rx="14" class="chip"/><text x="503.5" y="254.68" class="chip-text" text-anchor="middle" style="font-size:13px;font-weight:600">Android BLE</text>
+<rect x="560" y="236" width="119" height="28" rx="14" class="chip"/><text x="619.5" y="254.68" class="chip-text" text-anchor="middle" style="font-size:13px;font-weight:600">Core Bluetooth</text>
+<rect x="685" y="236" width="57" height="28" rx="14" class="chip"/><text x="713.5" y="254.68" class="chip-text" text-anchor="middle" style="font-size:13px;font-weight:600">GATT</text>
+<rect x="24" y="300" width="393" height="216" rx="20" class="card"/>
+<rect x="48" y="324" width="40" height="40" rx="12" class="accent-soft"/>
+<g transform="translate(57 333) scale(0.92)" class="accent-line icon"><path d="M2.5 12.5h4l2.5-6.5 4.5 12 2.6-5.5h5.4"/></g>
+<text x="48" y="394" class="text card-title" style="font-size:18px">Real-time health data</text>
+<text x="48" y="422" class="sub" style="font-size:15px;font-weight:500">Live charts, offline-first storage and uploads</text>
+<text x="48" y="444" class="sub" style="font-size:15px;font-weight:500">that survive flaky networks.</text>
+<rect x="48" y="464" width="84" height="28" rx="14" class="chip"/><text x="90" y="482.68" class="chip-text" text-anchor="middle" style="font-size:13px;font-weight:600">Socket.IO</text>
+<rect x="138" y="464" width="55" height="28" rx="14" class="chip"/><text x="165.5" y="482.68" class="chip-text" text-anchor="middle" style="font-size:13px;font-weight:600">REST</text>
+<rect x="199" y="464" width="58" height="28" rx="14" class="chip"/><text x="228" y="482.68" class="chip-text" text-anchor="middle" style="font-size:13px;font-weight:600">Room</text>
+<rect x="263" y="464" width="112" height="28" rx="14" class="chip"/><text x="319" y="482.68" class="chip-text" text-anchor="middle" style="font-size:13px;font-weight:600">WorkManager</text>
+<rect x="429" y="300" width="393" height="216" rx="20" class="card"/>
+<rect x="453" y="324" width="40" height="40" rx="12" class="accent-soft"/>
+<g transform="translate(462 333) scale(0.92)" class="accent-line icon"><path d="M12 3.2 20.8 7.8 12 12.4 3.2 7.8Z"/><path d="m3.2 12 8.8 4.6 8.8-4.6"/><path d="m3.2 16.2 8.8 4.6 8.8-4.6"/></g>
+<text x="453" y="394" class="text card-title" style="font-size:18px">Clean architecture</text>
+<text x="453" y="422" class="sub" style="font-size:15px;font-weight:500">Modular code, one-way data flow and tests that</text>
+<text x="453" y="444" class="sub" style="font-size:15px;font-weight:500">keep every change safe.</text>
+<rect x="453" y="464" width="43" height="28" rx="14" class="chip"/><text x="474.5" y="482.68" class="chip-text" text-anchor="middle" style="font-size:13px;font-weight:600">Hilt</text>
+<rect x="502" y="464" width="139" height="28" rx="14" class="chip"/><text x="571.5" y="482.68" class="chip-text" text-anchor="middle" style="font-size:13px;font-weight:600">Coroutines &amp; Flow</text>
+<rect x="647" y="464" width="78" height="28" rx="14" class="chip"/><text x="686" y="482.68" class="chip-text" text-anchor="middle" style="font-size:13px;font-weight:600">Combine</text>
+</svg>

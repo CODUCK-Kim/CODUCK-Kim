@@ -1,10 +1,13 @@
-// Builds a light and a dark SVG card that summarizes the contribution calendar:
-// three headline numbers and a monthly bar chart for the last 12 months.
+// Builds the "Activity" card from the contribution calendar: three headline
+// numbers and a monthly bar chart for the last 12 months.
+// Writes contributions-light.svg and contributions-dark.svg (wide, chosen by
+// the GitHub theme) and contributions-compact.svg (phones, follows the device theme).
 //
 // Usage: GITHUB_TOKEN=... GITHUB_USER=... node contribution-card.mjs <output-dir>
 
 import { mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
+import { COMPACT, WIDE, esc, round, svgDocument } from "./theme.mjs";
 
 const login = process.env.GITHUB_USER;
 const token = process.env.GITHUB_TOKEN;
@@ -65,130 +68,142 @@ function summarize(calendar) {
     if (month) month.count += day.contributionCount;
   }
 
+  const updatedAt = new Date(`${lastDate}T00:00:00Z`);
+  const dateFormat = (options) => updatedAt.toLocaleDateString("en-US", { ...options, timeZone: "UTC" });
   return {
     total: calendar.totalContributions,
     thisMonth: months.at(-1).count,
     activeDays: days.filter((day) => day.contributionCount > 0).length,
     months,
-    updated: new Date(`${lastDate}T00:00:00Z`).toLocaleDateString("en-US", {
-      month: "short",
-      day: "numeric",
-      year: "numeric",
-      timeZone: "UTC",
-    }),
+    updated: dateFormat({ month: "short", day: "numeric", year: "numeric" }),
+    updatedShort: dateFormat({ month: "short", day: "numeric" }),
   };
 }
-
-const THEMES = {
-  light: {
-    background: "#f6f8fa",
-    border: "#d1d9e0",
-    text: "#1f2328",
-    muted: "#59636e",
-    divider: "#d1d9e0",
-    empty: "#d1d9e0",
-  },
-  dark: {
-    background: "#151b23",
-    border: "#3d444d",
-    text: "#f0f6fc",
-    muted: "#9198a1",
-    divider: "#3d444d",
-    empty: "#3d444d",
-  },
-};
-
-const WIDTH = 520;
-const HEIGHT = 270;
-const PAD = 20;
-const FONT = "-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif";
 
 function formatNumber(value) {
   return value.toLocaleString("en-US");
 }
 
-function renderCard(summary, theme) {
+const CARD_CSS = `
+.section{font-weight:800;letter-spacing:-0.02em}
+.value{font-weight:800;letter-spacing:-0.02em}
+@media (prefers-reduced-motion: no-preference){
+.grow{transform-box:fill-box;transform-origin:50% 100%;animation:grow 800ms cubic-bezier(.2,.8,.2,1) both}
+.fade{animation:fade 600ms ease-out both}
+}
+@keyframes grow{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+@keyframes fade{from{opacity:0}to{opacity:1}}`;
+
+function description(summary) {
+  const monthly = summary.months.map((month) => `${month.label} ${month.count}`).join(", ");
+  return `${formatNumber(summary.total)} contributions in the past year, ${formatNumber(summary.thisMonth)} this month, ${formatNumber(summary.activeDays)} active days. Monthly: ${monthly}.`;
+}
+
+function bars(summary, chart) {
+  const { left, slot, barWidth, baseline, maxHeight, labelY, labelSize, valueSize, showAllValues } = chart;
+  const maxCount = Math.max(1, ...summary.months.map((month) => month.count));
+  return summary.months
+    .map((month, index) => {
+      const centerX = round(left + slot * (index + 0.5));
+      const isCurrent = index === summary.months.length - 1;
+      const label = `<text x="${centerX}" y="${labelY}" text-anchor="middle" class="${isCurrent ? "text" : "muted"}" style="font-size:${labelSize}px;font-weight:${isCurrent ? 700 : 500}">${esc(month.label)}</text>`;
+      if (month.count === 0) {
+        return `<rect x="${round(centerX - barWidth / 2)}" y="${baseline - 3}" width="${barWidth}" height="3" rx="1.5" class="line"/>
+${label}`;
+      }
+      const height = Math.max(6, round((month.count / maxCount) * maxHeight));
+      const bar = `<rect x="${round(centerX - barWidth / 2)}" y="${round(baseline - height)}" width="${barWidth}" height="${height}" rx="${Math.min(barWidth / 3.5, height / 2)}" class="${isCurrent ? "accent" : "accent-tint"} grow" style="animation-delay:${index * 40}ms"/>`;
+      const value = isCurrent || showAllValues
+        ? `<text x="${centerX}" y="${round(baseline - height - 8)}" text-anchor="middle" class="${isCurrent ? "accent-text" : "muted"} fade" style="font-size:${isCurrent ? valueSize + 1 : valueSize}px;font-weight:${isCurrent ? 800 : 600};animation-delay:${300 + index * 40}ms">${formatNumber(month.count)}</text>`
+        : "";
+      return `${bar}
+${value}
+${label}`;
+    })
+    .join("\n");
+}
+
+function renderWide(summary, mode) {
+  const W = WIDE;
+  const H = 380;
   const stats = [
-    { value: summary.total, label: "Last 12 months" },
+    { value: summary.total, label: "Contributions in the past year" },
     { value: summary.thisMonth, label: "This month" },
     { value: summary.activeDays, label: "Active days" },
   ];
-  const statWidth = (WIDTH - PAD * 2) / stats.length;
-  const statsSvg = stats
+  const tileWidth = (W - 48 - 24) / 3;
+  const tiles = stats
     .map((stat, index) => {
-      const x = PAD + statWidth * index;
-      return `
-    <g class="fade" style="animation-delay:${index * 80}ms">
-      <text x="${x}" y="58" class="stat">${formatNumber(stat.value)}</text>
-      <text x="${x}" y="80" class="label">${stat.label}</text>
-    </g>`;
+      const x = round(24 + index * (tileWidth + 12));
+      return `<rect x="${x}" y="72" width="${round(tileWidth)}" height="96" rx="20" class="card"/>
+<text x="${x + 22}" y="122" class="text value fade" style="font-size:30px;animation-delay:${index * 80}ms">${formatNumber(stat.value)}</text>
+<text x="${x + 22}" y="146" class="sub" style="font-size:14px;font-weight:500">${esc(stat.label)}</text>`;
     })
-    .join("");
+    .join("\n");
+  const chartCard = { x: 24, y: 180, w: W - 48, h: 176 };
+  const body = `<rect width="${W}" height="${H}" rx="28" class="panel"/>
+<text x="28" y="50" class="text section" style="font-size:20px">Activity</text>
+<text x="${W - 28}" y="50" text-anchor="end" class="muted" style="font-size:13px;font-weight:500">Updated ${esc(summary.updated)}</text>
+${tiles}
+<rect x="${chartCard.x}" y="${chartCard.y}" width="${chartCard.w}" height="${chartCard.h}" rx="20" class="card"/>
+<text x="${chartCard.x + 22}" y="${chartCard.y + 34}" class="text" style="font-size:14px;font-weight:700">Monthly contributions</text>
+${bars(summary, {
+  left: chartCard.x + 22,
+  slot: (chartCard.w - 44) / 12,
+  barWidth: 26,
+  baseline: 318,
+  maxHeight: 70,
+  labelY: 340,
+  labelSize: 12.5,
+  valueSize: 12,
+  showAllValues: true,
+})}`;
+  return svgDocument({ width: W, height: H, title: "Activity", description: description(summary), mode, css: CARD_CSS, body });
+}
 
-  const baseline = 232;
-  const maxBarHeight = 70;
-  const slot = (WIDTH - PAD * 2) / summary.months.length;
-  const barWidth = 22;
-  const maxCount = Math.max(1, ...summary.months.map((month) => month.count));
-  const barsSvg = summary.months
-    .map((month, index) => {
-      const centerX = PAD + slot * index + slot / 2;
-      const isCurrent = index === summary.months.length - 1;
-      const monthLabel = `<text x="${centerX}" y="${baseline + 20}" class="month${isCurrent ? " current" : ""}">${month.label}</text>`;
-      if (month.count === 0) {
-        return `
-    <rect x="${centerX - barWidth / 2}" y="${baseline - 2}" width="${barWidth}" height="2" rx="1" fill="${theme.empty}"/>
-    ${monthLabel}`;
-      }
-      const height = Math.max(4, Math.round((month.count / maxCount) * maxBarHeight));
-      return `
-    <rect x="${centerX - barWidth / 2}" y="${baseline - height}" width="${barWidth}" height="${height}" rx="${Math.min(5, height / 2)}" fill="url(#bar)" class="bar" style="animation-delay:${index * 40}ms"/>
-    <text x="${centerX}" y="${baseline - height - 6}" class="value fade" style="animation-delay:${300 + index * 40}ms">${formatNumber(month.count)}</text>
-    ${monthLabel}`;
+function renderCompact(summary) {
+  const W = COMPACT;
+  const H = 306;
+  const stats = [
+    { value: summary.total, label: "Past year" },
+    { value: summary.thisMonth, label: "This month" },
+    { value: summary.activeDays, label: "Active days" },
+  ];
+  const tileWidth = (W - 32 - 16) / 3;
+  const tiles = stats
+    .map((stat, index) => {
+      const x = round(16 + index * (tileWidth + 8));
+      return `<rect x="${x}" y="58" width="${round(tileWidth)}" height="74" rx="16" class="card"/>
+<text x="${x + 14}" y="94" class="text value fade" style="font-size:22px;animation-delay:${index * 80}ms">${formatNumber(stat.value)}</text>
+<text x="${x + 14}" y="116" class="sub" style="font-size:11.5px;font-weight:500">${esc(stat.label)}</text>`;
     })
-    .join("");
-
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="${WIDTH}" height="${HEIGHT}" viewBox="0 0 ${WIDTH} ${HEIGHT}" role="img" aria-labelledby="title">
-  <title id="title">${formatNumber(summary.total)} contributions in the last 12 months, ${formatNumber(summary.thisMonth)} this month, ${formatNumber(summary.activeDays)} active days</title>
-  <defs>
-    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0" stop-color="#6A3DE8"/>
-      <stop offset="1" stop-color="#0B7BD8"/>
-    </linearGradient>
-    <linearGradient id="bar" x1="0" y1="1" x2="0" y2="0">
-      <stop offset="0" stop-color="#0B7BD8"/>
-      <stop offset="1" stop-color="#6A3DE8"/>
-    </linearGradient>
-  </defs>
-  <style>
-    text { font-family: ${FONT}; }
-    .stat { font-size: 30px; font-weight: 700; fill: url(#accent); }
-    .label { font-size: 14px; fill: ${theme.muted}; }
-    .caption { font-size: 14px; font-weight: 600; fill: ${theme.text}; }
-    .updated { font-size: 12px; fill: ${theme.muted}; text-anchor: end; }
-    .value { font-size: 12px; fill: ${theme.muted}; text-anchor: middle; }
-    .month { font-size: 13px; fill: ${theme.muted}; text-anchor: middle; }
-    .month.current { fill: ${theme.text}; font-weight: 600; }
-    .bar { transform-box: fill-box; transform-origin: bottom; animation: grow 700ms cubic-bezier(.2,.8,.2,1) both; }
-    .fade { animation: fade 600ms ease-out both; }
-    @keyframes grow { from { transform: scaleY(0); } to { transform: scaleY(1); } }
-    @keyframes fade { from { opacity: 0; } to { opacity: 1; } }
-  </style>
-  <rect x="0.5" y="0.5" width="${WIDTH - 1}" height="${HEIGHT - 1}" rx="12" fill="${theme.background}" stroke="${theme.border}"/>
-  ${statsSvg}
-  <line x1="${PAD}" y1="104" x2="${WIDTH - PAD}" y2="104" stroke="${theme.divider}"/>
-  <text x="${PAD}" y="128" class="caption">Monthly contributions</text>
-  <text x="${WIDTH - PAD}" y="128" class="updated">Updated ${summary.updated}</text>
-  ${barsSvg}
-</svg>
-`;
+    .join("\n");
+  const chartCard = { x: 16, y: 142, w: W - 32, h: 148 };
+  const body = `<rect width="${W}" height="${H}" rx="24" class="panel"/>
+<text x="20" y="42" class="text section" style="font-size:18px">Activity</text>
+<text x="${W - 20}" y="42" text-anchor="end" class="muted" style="font-size:11.5px;font-weight:500">Updated ${esc(summary.updatedShort)}</text>
+${tiles}
+<rect x="${chartCard.x}" y="${chartCard.y}" width="${chartCard.w}" height="${chartCard.h}" rx="18" class="card"/>
+<text x="${chartCard.x + 16}" y="${chartCard.y + 28}" class="text" style="font-size:12.5px;font-weight:700">Monthly contributions</text>
+${bars(summary, {
+  left: chartCard.x + 16,
+  slot: (chartCard.w - 32) / 12,
+  barWidth: 13,
+  baseline: 260,
+  maxHeight: 56,
+  labelY: 277,
+  labelSize: 10,
+  valueSize: 11,
+  showAllValues: false,
+})}`;
+  return svgDocument({ width: W, height: H, title: "Activity", description: description(summary), mode: "auto", css: CARD_CSS, body });
 }
 
 const summary = summarize(await fetchCalendar());
 mkdirSync(outDir, { recursive: true });
-for (const [name, theme] of Object.entries(THEMES)) {
-  writeFileSync(join(outDir, `contributions-${name}.svg`), renderCard(summary, theme));
-}
+writeFileSync(join(outDir, "contributions-light.svg"), renderWide(summary, "light"));
+writeFileSync(join(outDir, "contributions-dark.svg"), renderWide(summary, "dark"));
+writeFileSync(join(outDir, "contributions-compact.svg"), renderCompact(summary));
 console.log(
   `Wrote cards: total=${summary.total} thisMonth=${summary.thisMonth} activeDays=${summary.activeDays}`,
 );
